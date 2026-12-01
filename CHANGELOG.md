@@ -1,5 +1,10 @@
 # 更新记录
 
+## v1.1 · 2026-12-01 · 改名
+- 凯阳skill → **阳仔skill**；skill 名 `ryanskill` → `bryanskill`；仓库 `Spidey-98/ryanskill` → `Spidey-98/bryanskill`（旧链接由 GitHub 自动跳转）。
+- 安装路径随之变为 `skills/bryanskill`；如果你装过旧版，删掉 `~/.dsh/skills/ryanskill` 再装。
+- 内容未变。
+
 ## v1.0 · 2026-12-01
 首个公开版。
 
