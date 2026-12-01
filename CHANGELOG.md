@@ -1,7 +1,7 @@
 # 更新记录
 
 ## v1.1 · 2026-12-01 · 改名
-- 中文名：凯阳skill → **阳仔skill**。
+- 中文名统一为 **阳仔skill**。
 - 英文标识统一为 **`yangzai-skill`**（安装路径 `skills/yangzai-skill`，仓库 `Spidey-98/yangzai-skill`，旧链接由 GitHub 自动跳转）。
 - 如果你装过更早的版本，先删掉旧的 skill 目录再装，避免两个同名 skill 同时被加载。
 - 内容未变。
