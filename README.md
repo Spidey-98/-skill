@@ -1,4 +1,4 @@
-# 阳仔skill · Bryanskill
+# 阳仔skill · Yangzai Skill
 
 > 一个给 AI agent 用的中文社交 skill：把「这句话怎么回」「这次约会怎么安排」「我心态崩了」「展示面怎么拍」拆成**可执行的一步 + 判断依据 + 停止条件**。
 >
@@ -23,25 +23,25 @@
 ### DSH（DeepSeek Harness）
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Spidey-98/bryanskill/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Spidey-98/yangzai-skill/main/install.sh | bash
 ```
 
 或者手动：
 
 ```bash
-git clone https://github.com/Spidey-98/bryanskill.git
-cp -r bryanskill/skills/bryanskill ~/.dsh/skills/
+git clone https://github.com/Spidey-98/yangzai-skill.git
+cp -r yangzai-skill/skills/yangzai-skill ~/.dsh/skills/
 ```
 
 ### Claude Code / 其他支持 SKILL.md 的 agent
 
 ```bash
-cp -r skills/bryanskill ~/.claude/skills/
+cp -r skills/yangzai-skill ~/.claude/skills/
 ```
 
 ### 直接当提示词用
 
-把 `skills/bryanskill/SKILL.md` 全文贴进对话开头，再把你要用的 `references/*.md` 按需附上。
+把 `skills/yangzai-skill/SKILL.md` 全文贴进对话开头，再把你要用的 `references/*.md` 按需附上。
 
 ## 用完第一步：填你自己的档案
 
@@ -50,7 +50,7 @@ cp -r skills/bryanskill ~/.claude/skills/
 ## 目录
 
 ```
-skills/bryanskill/
+skills/yangzai-skill/
 ├── SKILL.md                     # 路由：什么情况读哪个文件
 └── references/
     ├── 01-profile.md            # 你的档案（先填）

@@ -12,14 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check SKILL.md frontmatter
         run: |
-          f=skills/bryanskill/SKILL.md
+          f=skills/yangzai-skill/SKILL.md
           head -n 1 "$f" | grep -qx -- '---' || { echo "missing frontmatter start"; exit 1; }
-          grep -q '^name: bryanskill$' "$f" || { echo "missing name"; exit 1; }
+          grep -q '^name: yangzai-skill$' "$f" || { echo "missing name"; exit 1; }
           grep -q '^description: ' "$f" || { echo "missing description"; exit 1; }
           echo "frontmatter ok"
       - name: Check references exist
         run: |
           for f in 01-profile 02-aesthetic-playbook 03-chat-state-machine 04-dating-execution 05-mindset-core 06-case-library 07-update-protocol; do
-            test -s "skills/bryanskill/references/$f.md" || { echo "missing $f"; exit 1; }
+            test -s "skills/yangzai-skill/references/$f.md" || { echo "missing $f"; exit 1; }
           done
           echo "references ok"
