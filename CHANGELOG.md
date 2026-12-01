@@ -1,5 +1,11 @@
 # 更新记录
 
+## v1.2 · 2026-12-01 · 分发包
+
+- 新增构建脚本 `tools/build_dist.py`、安装总表 `INSTALL.md` 和静态安装页 `index.html`。
+- `dist/` 提供五份安装材料：zip、同内容的 .skill、核心卡、完整知识文件和 AGENTS.md 规则片段。另附 README.txt 用途说明。
+- 技能正文沿用上一版。
+
 ## v1.1 · 2026-12-01 · 改名
 - 中文名统一为 **阳仔skill**。
 - 英文标识统一为 **`yangzai-skill`**（安装路径 `skills/yangzai-skill`，仓库 `Spidey-98/yangzai-skill`，旧链接由 GitHub 自动跳转）。
