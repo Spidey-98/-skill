@@ -1,4 +1,4 @@
-# 凯阳skill · Ryanskill
+# 阳仔skill · Bryanskill
 
 > 一个给 AI agent 用的中文社交 skill：把「这句话怎么回」「这次约会怎么安排」「我心态崩了」「展示面怎么拍」拆成**可执行的一步 + 判断依据 + 停止条件**。
 >
@@ -23,25 +23,25 @@
 ### DSH（DeepSeek Harness）
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Spidey-98/ryanskill/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Spidey-98/bryanskill/main/install.sh | bash
 ```
 
 或者手动：
 
 ```bash
-git clone https://github.com/Spidey-98/ryanskill.git
-cp -r ryanskill/skills/ryanskill ~/.dsh/skills/
+git clone https://github.com/Spidey-98/bryanskill.git
+cp -r bryanskill/skills/bryanskill ~/.dsh/skills/
 ```
 
 ### Claude Code / 其他支持 SKILL.md 的 agent
 
 ```bash
-cp -r skills/ryanskill ~/.claude/skills/
+cp -r skills/bryanskill ~/.claude/skills/
 ```
 
 ### 直接当提示词用
 
-把 `skills/ryanskill/SKILL.md` 全文贴进对话开头，再把你要用的 `references/*.md` 按需附上。
+把 `skills/bryanskill/SKILL.md` 全文贴进对话开头，再把你要用的 `references/*.md` 按需附上。
 
 ## 用完第一步：填你自己的档案
 
@@ -50,7 +50,7 @@ cp -r skills/ryanskill ~/.claude/skills/
 ## 目录
 
 ```
-skills/ryanskill/
+skills/bryanskill/
 ├── SKILL.md                     # 路由：什么情况读哪个文件
 └── references/
     ├── 01-profile.md            # 你的档案（先填）

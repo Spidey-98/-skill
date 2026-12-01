@@ -1,5 +1,5 @@
 ---
-name: ryanskill
+name: bryanskill
 description: 当用户问「这句话怎么回」「这次约会怎么安排」「我心态崩了」或想拍好展示面时使用。A dating & social skill：把聊天、约会、心态、展示面拆成可执行的一步，并说明判断依据与停止条件。
 ---
 

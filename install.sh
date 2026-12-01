@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Install ryanskill into a local agent skills directory.
+# Install bryanskill into a local agent skills directory.
 #   curl -fsSL .../install.sh | bash
 #   ./install.sh --dir ~/.claude/skills
 set -euo pipefail
 
-REPO="Spidey-98/ryanskill"
+REPO="Spidey-98/bryanskill"
 BRANCH="main"
 TARGET_DIR="${HOME}/.dsh/skills"
 
@@ -21,19 +21,19 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-if [ -n "${SCRIPT_DIR:-}" ] && [ -f "$SCRIPT_DIR/skills/ryanskill/SKILL.md" ]; then
-  SRC="$SCRIPT_DIR/skills/ryanskill"
+if [ -n "${SCRIPT_DIR:-}" ] && [ -f "$SCRIPT_DIR/skills/bryanskill/SKILL.md" ]; then
+  SRC="$SCRIPT_DIR/skills/bryanskill"
 else
   echo "downloading $REPO@$BRANCH ..."
   curl -fsSL "https://codeload.github.com/${REPO}/tar.gz/refs/heads/${BRANCH}" -o "$TMP/repo.tar.gz"
   tar -xzf "$TMP/repo.tar.gz" -C "$TMP"
-  SRC="$(find "$TMP" -maxdepth 3 -type d -path '*/skills/ryanskill' | head -1)"
-  [ -n "$SRC" ] || { echo "could not find skills/ryanskill in archive"; exit 1; }
+  SRC="$(find "$TMP" -maxdepth 3 -type d -path '*/skills/bryanskill' | head -1)"
+  [ -n "$SRC" ] || { echo "could not find skills/bryanskill in archive"; exit 1; }
 fi
 
 mkdir -p "$TARGET_DIR"
-rm -rf "$TARGET_DIR/ryanskill"
-cp -R "$SRC" "$TARGET_DIR/ryanskill"
+rm -rf "$TARGET_DIR/bryanskill"
+cp -R "$SRC" "$TARGET_DIR/bryanskill"
 
-echo "installed -> $TARGET_DIR/ryanskill"
+echo "installed -> $TARGET_DIR/bryanskill"
 echo "next: open references/01-profile.md and fill in your own profile."
