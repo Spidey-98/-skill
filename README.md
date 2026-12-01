@@ -1,14 +1,24 @@
 # 阳仔skill · Yangzai Skill
 
-> 版本 v1.2 · 2026-12-01
+> 版本 v1.3 · 2026-12-01
 
-装不上？看 [INSTALL.md](INSTALL.md)。
+**手机三步装好（豆包）**：下载 → 豆包「技能 → 添加 → 上传技能」→ 选 zip。详见 [手机安装](#手机安装豆包三步)。
+
+一条命令（支持 skills 的客户端）：
+
+```bash
+npx skills add Spidey-98/yangzai-skill
+```
+
+装不上？看 [INSTALL.md](INSTALL.md) 或在线安装页 **https://spidey-98.github.io/yangzai-skill/**。
 
 > 一个给 AI agent 用的中文社交 skill：把「这句话怎么回」「这次约会怎么安排」「我心态崩了」「展示面怎么拍」拆成**可执行的一步 + 判断依据 + 停止条件**。
 >
 > A Chinese-language dating & social skill for AI agents. Not a script collection — a decision procedure with evidence labels and stop conditions.
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
+[![skills.sh](https://img.shields.io/badge/npx%20skills%20add-Compatible-green)](https://skills.sh)
+[![豆包](https://img.shields.io/badge/%E8%B1%86%E5%8C%85-%E5%8E%9F%E7%94%9F%E6%94%AF%E6%8C%81-1a73e8)](platforms/doubao.md)
 
 ---
 
@@ -48,6 +58,21 @@ skills/yangzai-skill/
     ├── 06-case-library.md       # 五种高频误判模式
     └── 07-update-protocol.md    # 新素材怎么入库、假设怎么核销
 ```
+
+## 手机安装（豆包，三步）
+
+中国用户最常用的是豆包和 DeepSeek 手机版，两者情况不同：
+
+| App | 能不能装 | 怎么做 |
+|---|---|---|
+| **豆包** | ✅ 原生支持 SKILL.md | 下载 `dist/yangzai-skill.zip` → 豆包 App「我的 → 插件·技能 → 技能 → 添加 → 上传技能」→ 选这个 zip |
+| **DeepSeek 手机版** | ❌ 没有技能/系统提示入口 | 复制 `dist/core-card.md`，新对话第一段粘进去，再问问题 |
+
+豆包装好之后，在对话里点技能卡片上的「使用」，或者直接说「用阳仔skill 看看这句话怎么回」。
+
+扫码在手机上打开安装页：
+
+<img src="assets/qr.svg" alt="安装页二维码" width="160">
 
 ## 设计原则
 

@@ -1,13 +1,30 @@
 <!doctype html>
-<!-- 版本 v1.2 · 2026-12-01 -->
+<!-- 版本 v1.3 · 2026-12-01 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="阳仔skill：让 AI 告诉你这句话怎么回、这次约会怎么安排、心态崩了怎么办。手机三步装好。">
+<meta property="og:title" content="阳仔skill · 安装">
+<meta property="og:description" content="让 AI 告诉你这句话怎么回、这次约会怎么安排、心态崩了怎么办。">
+<meta property="og:type" content="website">
 <title>阳仔skill · 安装</title>
 <style>
 :root{color-scheme:light dark;--accent:#16624e} @media(prefers-color-scheme:dark){:root{--accent:#93e1bc}}
-*{box-sizing:border-box}body{max-width:46rem;margin:auto;padding:2rem 1rem;font:1rem/1.65 system-ui,sans-serif}a{color:var(--accent)}nav{display:grid;gap:.6rem}button,nav a{border:1px solid var(--accent);padding:.8rem;border-radius:.55rem;color:var(--accent);background:transparent;text-align:center;font:inherit;cursor:pointer}nav a{background:var(--accent);color:Canvas;text-decoration:none}details{border-bottom:1px solid GrayText;padding:.6rem 0}summary{cursor:pointer}code{overflow-wrap:anywhere}textarea{width:100%;height:10rem}footer{margin-top:3rem}
+*{box-sizing:border-box}body{max-width:46rem;margin:auto;padding:2rem 1rem;font:1rem/1.65 system-ui,sans-serif}a{color:var(--accent)}nav{display:grid;gap:.6rem}button,nav a{border:1px solid var(--accent);padding:.8rem;border-radius:.55rem;color:var(--accent);background:transparent;text-align:center;font:inherit;cursor:pointer}nav a{background:var(--accent);color:Canvas;text-decoration:none}details{border-bottom:1px solid GrayText;padding:.6rem 0}summary{cursor:pointer}code{overflow-wrap:anywhere}textarea{width:100%;height:10rem}footer{margin-top:3rem}.phone{border:1px solid var(--accent);border-radius:.8rem;padding:1rem;margin:1.2rem 0}.phone h2{margin:.2rem 0 .6rem;font-size:1.15rem}.cta{display:block;background:var(--accent);color:Canvas;text-align:center;padding:.9rem;border-radius:.55rem;text-decoration:none;font-weight:600;margin:.8rem 0}.hint{font-size:.9rem;opacity:.8}.qr{display:block;margin:1rem auto;background:#fff;padding:.5rem;border-radius:.5rem}
 </style></head><body><main><h1>安装阳仔skill</h1><p>想知道消息怎么回、约会怎么安排？让你常用的 AI 给出下一步和该停下来的信号。</p>
 <nav><a href="dist/yangzai-skill.zip" download>下载 zip</a><button data-id="card">复制核心卡</button><button data-id="knowledge">复制知识文件</button></nav>
-<p role="status" id="status"></p><textarea id="card" aria-label="核心卡" readonly hidden># 阳仔skill · 核心卡（粘贴版）
+<p role="status" id="status"></p>
+<section class="phone">
+<h2>📱 手机三步装好（豆包）</h2>
+<p>豆包原生支持 SKILL.md，下载一个 zip 就行。</p>
+<ol>
+<li>点下面「下载 zip」，文件存到手机的「下载 / 文件」。</li>
+<li>打开豆包 App → 我的 → 插件·技能 → <b>技能</b> → 右上角「添加」→「上传技能」。</li>
+<li>选刚下载的 <code>yangzai-skill.zip</code>，等解析完，在对话里点「使用」。</li>
+</ol>
+<a class="cta" href="dist/yangzai-skill.zip" download>下载 zip（手机）</a>
+<p class="hint">DeepSeek 手机版不支持 skill：点上面「复制核心卡」，在新对话开头粘贴即可，效果一样。</p>
+<img class="qr" src="assets/qr.svg" alt="扫码在手机打开本页" width="180" height="180">
+<p class="hint">在电脑上看到这页？扫上面的码，手机上接着装。</p>
+</section><textarea id="card" aria-label="核心卡" readonly hidden># 阳仔skill · 核心卡（粘贴版）
 
 &gt; v1.0 · 2026-12-01 · 给没有 skill 机制、只能贴提示词的模型用。约 1100 字，手机可整段复制。
 &gt; 完整版见 `skills/yangzai-skill/SKILL.md`；能传文件的话，再把 `chatgpt/KNOWLEDGE.md` 一起上传。
@@ -413,6 +430,9 @@ A 表按赞排序的前段样本，视频时长中位为 12.2 秒和 26.7 秒；
 </textarea>
 <p>入口可能随版本变化，按你看到的找：设置/智能体/技能。没有人设入口时，在新对话贴核心卡。 <a href="INSTALL.md">查看完整安装表</a></p>
 <h2>终端和编辑器</h2>
+<details open><summary>任意支持 skills 的客户端（推荐）</summary><ol>
+<li>运行 <code>npx skills add Spidey-98/yangzai-skill</code>，按提示选 <code>yangzai-skill</code>。</li>
+</ol></details>
 <details><summary>DeepSeek Harness</summary><ol>
 <li>在 Bash 终端运行 <code>curl -fsSL https://raw.githubusercontent.com/Spidey-98/yangzai-skill/main/install.sh | bash -s -- --dir &quot;$HOME/.dsh/skills&quot;</code>。</li>
 </ol></details>
