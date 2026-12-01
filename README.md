@@ -82,7 +82,9 @@ skills/ryanskill/
 
 ## 更新
 
-每次本地 skill 更新后，构建脚本重新生成公开版并推送。版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+本地 skill 更新后，`tools/sync_github.sh` 会重新生成公开版（脱敏 + 泄漏扫描）→ 有变化就 commit → push。一个常驻 watcher 每 2 分钟检查一次，所以你在本地改完，几分钟内这里就会同步。版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+公开版永远不直接手改：改 `public-overrides/` 或源文件，再重新构建。
 
 ## 许可
 
