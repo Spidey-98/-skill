@@ -18,30 +18,33 @@
 
 它不教你打压、服从测试、冷暴力、假装有伴侣。不是道德姿态，是这些做法在真实关系里会反噬——`references/06-case-library.md` 里写了为什么。
 
-## 装法
+## 谁能装
 
-### DSH（DeepSeek Harness）
+| 客户端 | 支持方式 | 怎么装 |
+|---|---|---|
+| **DeepSeek Harness** | 原生（`~/.dsh/skills/`） | `curl -fsSL https://raw.githubusercontent.com/Spidey-98/yangzai-skill/main/install.sh \| bash` |
+| **Claude Code** | 原生（`~/.claude/skills/`） | `install.sh --dir ~/.claude/skills` |
+| **Claude 网页/桌面版** | 原生（上传 zip） | 下载 [`dist/yangzai-skill.zip`](dist/yangzai-skill.zip) → Settings → Capabilities → Skills → Upload |
+| **Codex CLI** | 原生（`~/.codex/skills/`） | `install.sh --dir ~/.codex/skills` |
+| **ChatGPT / 自定义 GPT / Gemini Gem** | 非原生：提示词 + 知识文件 | 用 [`chatgpt/INSTRUCTIONS.md`](chatgpt/INSTRUCTIONS.md) 当系统提示，上传 [`chatgpt/KNOWLEDGE.md`](chatgpt/KNOWLEDGE.md) 当知识 |
+| **Cursor / Windsurf / 其他 IDE agent** | 非原生：当规则文件 | 把 `SKILL.md` 拖进项目，`AGENTS.md` 里写一句「遇到聊天/约会/心态问题先读 skills/yangzai-skill/SKILL.md」 |
+| **只能聊天的网页模型** | 手动 | 把 `SKILL.md` 全文贴进对话开头 |
+
+> 这个 skill 是纯 Markdown，没有脚本、没有依赖、没有工具调用，所以任何支持「读一个文件当指令」的模型都能用；差别只在有没有 `skills/` 这个约定目录。
+
+## 装法（原生客户端）
 
 ```bash
+# DeepSeek Harness
 curl -fsSL https://raw.githubusercontent.com/Spidey-98/yangzai-skill/main/install.sh | bash
-```
 
-或者手动：
+# 其他目录（Claude Code / Codex）
+curl -fsSL https://raw.githubusercontent.com/Spidey-98/yangzai-skill/main/install.sh | bash -s -- --dir ~/.claude/skills
 
-```bash
+# 或者 clone 后手动复制
 git clone https://github.com/Spidey-98/yangzai-skill.git
 cp -r yangzai-skill/skills/yangzai-skill ~/.dsh/skills/
 ```
-
-### Claude Code / 其他支持 SKILL.md 的 agent
-
-```bash
-cp -r skills/yangzai-skill ~/.claude/skills/
-```
-
-### 直接当提示词用
-
-把 `skills/yangzai-skill/SKILL.md` 全文贴进对话开头，再把你要用的 `references/*.md` 按需附上。
 
 ## 用完第一步：填你自己的档案
 
