@@ -1,0 +1,89 @@
+# 凯阳skill · Ryanskill
+
+> 一个给 AI agent 用的中文社交 skill：把「这句话怎么回」「这次约会怎么安排」「我心态崩了」「展示面怎么拍」拆成**可执行的一步 + 判断依据 + 停止条件**。
+>
+> A Chinese-language dating & social skill for AI agents. Not a script collection — a decision procedure with evidence labels and stop conditions.
+
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
+
+---
+
+## 它解决什么
+
+大多数「恋爱话术」的问题是：给一句台词，不告诉你**什么时候用、什么时候该停**。这个 skill 反过来：
+
+- 先判断你现在在哪个阶段（开场 / 话题 / 情绪 / 暧昧 / 邀约 / 收尾）
+- 再给**一句**可发的回复，标「示例，不是台词」
+- 最后给**停止条件**：什么信号出现时，你就不要再推进
+
+它不教你打压、服从测试、冷暴力、假装有伴侣。不是道德姿态，是这些做法在真实关系里会反噬——`references/06-case-library.md` 里写了为什么。
+
+## 装法
+
+### DSH（DeepSeek Harness）
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Spidey-98/ryanskill/main/install.sh | bash
+```
+
+或者手动：
+
+```bash
+git clone https://github.com/Spidey-98/ryanskill.git
+cp -r ryanskill/skills/ryanskill ~/.dsh/skills/
+```
+
+### Claude Code / 其他支持 SKILL.md 的 agent
+
+```bash
+cp -r skills/ryanskill ~/.claude/skills/
+```
+
+### 直接当提示词用
+
+把 `skills/ryanskill/SKILL.md` 全文贴进对话开头，再把你要用的 `references/*.md` 按需附上。
+
+## 用完第一步：填你自己的档案
+
+公开版**没有「你」**。打开 `references/01-profile.md`，把三条填掉：你是谁、你在做什么、你的展示面。不填也能用，但它不会替你编学历、收入、行程。
+
+## 目录
+
+```
+skills/ryanskill/
+├── SKILL.md                     # 路由：什么情况读哪个文件
+└── references/
+    ├── 01-profile.md            # 你的档案（先填）
+    ├── 02-aesthetic-playbook.md # 展示面：机位、光位、文案、节奏
+    ├── 03-chat-state-machine.md # 聊天阶段机 + 真实对话校准原则
+    ├── 04-dating-execution.md   # 约会：选址、90 分钟动线、预算、收尾
+    ├── 05-mindset-core.md       # 心态：已读不回、被拒、比较、正事冲突
+    ├── 06-case-library.md       # 五种高频误判模式
+    └── 07-update-protocol.md    # 新素材怎么入库、假设怎么核销
+```
+
+## 设计原则
+
+1. **动作优先。** 每个回答先给你现在能做的一步，再讲为什么。
+2. **证据分级。** 没有原话、原片、数据，就写 `[待验证假设]`，并写「缺什么 / 最小验证动作」。
+3. **停止条件。** 任何建议都必须写清楚什么情况下停。
+4. **不编。** 不虚构对方动机，不虚构导师原话，不虚构营业信息。
+5. **成年、自愿、可退出。** 这是前置条件，不是免责声明。
+
+## 证据来源
+
+- 抖音/B站公开搜索结果的标题级样本（496 条：作者、标题、点赞、时长），**没有逐字稿**，所以只用「从标题与点赞分布可见……」这种表述。
+- 真实聊天记录的**归纳**（公开版不含原文、代号、行号）。
+- 公开可见的心理学框架：自我决定论、习得性无助、自我暴露节奏、低压力邀约。
+
+## 关于隐私
+
+仓库里的公开版做过脱敏：不含真实姓名、城市、学校、账号名、真实对话原文与当事人信息。构建时有一道 leak scan，任何个人标识残留会让构建失败。
+
+## 更新
+
+每次本地 skill 更新后，构建脚本重新生成公开版并推送。版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 许可
+
+[CC BY-NC-SA 4.0](LICENSE)：可自由使用、修改、分享，需署名、非商业、相同方式共享。
