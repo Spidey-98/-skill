@@ -27,6 +27,8 @@
 | **Claude 网页/桌面版** | 原生（上传 zip） | 下载 [`dist/yangzai-skill.zip`](dist/yangzai-skill.zip) → Settings → Capabilities → Skills → Upload |
 | **Codex CLI** | 原生（`~/.codex/skills/`） | `install.sh --dir ~/.codex/skills` |
 | **ChatGPT / 自定义 GPT / Gemini Gem** | 非原生：提示词 + 知识文件 | 用 [`chatgpt/INSTRUCTIONS.md`](chatgpt/INSTRUCTIONS.md) 当系统提示，上传 [`chatgpt/KNOWLEDGE.md`](chatgpt/KNOWLEDGE.md) 当知识 |
+| **豆包 / 千问 / Kimi / 元宝 / 文心** | 非原生：建智能体 | 设定描述贴 [`platforms/core-card.md`](platforms/core-card.md)，知识库传 `chatgpt/KNOWLEDGE.md`；分平台步骤见 [`platforms/`](platforms/) |
+| **DeepSeek 手机版** | 非原生：没有系统提示入口 | 每次开新对话贴核心卡，用快捷指令/文本替换自动粘贴（[做法](platforms/deepseek-mobile.md)） |
 | **Cursor / Windsurf / 其他 IDE agent** | 非原生：当规则文件 | 把 `SKILL.md` 拖进项目，`AGENTS.md` 里写一句「遇到聊天/约会/心态问题先读 skills/yangzai-skill/SKILL.md」 |
 | **只能聊天的网页模型** | 手动 | 把 `SKILL.md` 全文贴进对话开头 |
 
