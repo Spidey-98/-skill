@@ -390,7 +390,7 @@ A 表按赞排序的前段样本，视频时长中位为 12.2 秒和 26.7 秒；
 
 # 人物档案与打分（审美库 · B 面）
 
-> 版本 v0.2 · 2026-12-05 · 上游 `人物档案目录/`，口径 `打分口径表`
+> 版本 v1 · 2026-12-05 · 上游 `人物档案目录/`，口径 `本地证据层/rubric-v1.md`
 > A 面是 `02-aesthetic-playbook`（我怎么拍）；B 面是这一篇（她这个人怎么读、怎么打分）。
 
 ## 什么时候用
@@ -462,7 +462,7 @@ A 表按赞排序的前段样本，视频时长中位为 12.2 秒和 26.7 秒；
   },
   "conversation_hooks": [],
   "evidence": [],
-  "scores": {"face": null, "body": null, "style": null, "vibe": null, "overall": null},
+  "scores": {"face_bare": null, "face_styled": null, "body": null, "style": null, "vibe": null, "distinct": null, "overall_bare": null, "overall_styled": null},
   "score_basis": [],
   "confidence": 0.3,
   "data_gaps": []
@@ -496,14 +496,22 @@ evidence 的元素固定为：
 
 六、视觉打分与降级
 
-face、body、style、vibe 只依据可确认属于主页主人的 visual_notes。每项只能取 rubric 允许的 0 至 10 分或 null。文字自评、粉丝数和作品点赞均不能充当视觉证据。
+face_bare、face_styled、body、style、vibe、distinct 只依据可确认属于主页主人的 visual_notes。每项只能取 rubric 允许的 0 至 10 分或 null。文字自评、粉丝数和作品点赞均不能充当视觉证据。
+
+基准是**第一眼**：刷到主页看前几秒的判断，不是她状态最好时能到多少。判分时在 anchor 里写清是哪张素材、看到了什么。
+
+face 拆两档：face_bare 指无妆或淡妆、无强打光、原相机的状态；face_styled 指妆容、灯光、修图、造型齐上的状态。两者都要基于实际看到的素材：只看到妆造素材时 face_bare 为 null 并写进 data_gaps；只看到素颜素材时 face_styled 为 null。不得由一档推算另一档。
+
+distinct 指第一眼的记忆点：五官特征、造型标签、气质指向是否让人记得住。不用「网红脸」加减分。
+
+权重与合成规则严格按 rubric 给定的公式：overall_styled 与 overall_bare 各自按 5:3:1:1:1 加权后除以 11。缺任一参与项时对应的 overall 为 null，不补分、不重分配权重。
 
 - 无视觉描述或描述为空：五项分数全为 null，score_basis 为 []，data_gaps 必须含“缺视觉材料”。
-- 只有低清封面，或全部视觉材料都模糊到只能辨认大致配色、服装轮廓：face、body、vibe、overall 必须为 null。仅当可辨细节足以匹配唯一 style 分值时才给 style 分，该项 confidence 上限为 0.3。否则 style 也为 null。
+- 只有低清封面（如 323×430 这类缩略变体），或全部视觉材料都模糊到只能辨认大致配色、服装轮廓：face_bare、face_styled、body、vibe、distinct、两个 overall 必须为 null。仅当可辨细节足以匹配唯一 style 分值时才给 style 分，该项 confidence 上限为 0.3。否则 style 也为 null。
 - 有清晰的局部材料时，逐维判断。脸部细节不足则 face 为 null。身体轮廓或比例不可辨则 body 为 null。服装搭配不清则 style 为 null。画面缺少 rubric 所需的神态、姿态或场景线索则 vibe 为 null。无法确认画面中谁是主页主人时，该画面不参与人物评分。
 - rubric 缺失、相应维度没有锚点，或只能定位到分档而无法按表选定具体分值时，该项填 null。不得自行取中点、插值或补造锚点。
-- overall 只按 rubric 明示的合成规则计算。所需分项缺失时，只有 rubric 明示缺项算法才可使用。不得自行补分或重分配权重。低清封面的停分规则始终优先。
-- 每个非 null 分数恰好对应一条 score_basis。null 项不写依据。元素固定为 {"dimension":"维度键","anchor":"依据","confidence":0.6}。分项的 anchor 写明视觉来源、可见细节、匹配的表内锚点及分值。overall 的 anchor 写明实际算式，其 confidence 取参与计算分项中的最低档。不输出“真实吸引力”等总评。
+- overall_bare 与 overall_styled 只按 rubric 明示的合成公式计算。所需分项缺失时，只有 rubric 明示缺项算法才可使用。不得自行补分或重分配权重。低清封面的停分规则始终优先。
+- 每个非 null 分数恰好对应一条 score_basis。null 项不写依据。元素固定为 {"dimension":"维度键","anchor":"依据","confidence":0.6}。分项的 anchor 写明视觉来源、可见细节、匹配的表内锚点及分值。两个 overall 的 anchor 各自写明实际算式，confidence 取参与计算分项中的最低档。不输出“真实吸引力”等总评。
 
 七、置信度与缺口
 
@@ -521,7 +529,7 @@ data_gaps 最多 3 条。优先记录导致停分或结论留空的关键缺口�
 
 ## 打分口径
 
-见 `打分口径表`：四维 `face / body / style / vibe` + `overall`，分档锚点、降档规则、置信度口径都在里面。改口径只改那一张表，然后重跑 `tools/build_gpt_pack.py`。
+见 `本地证据层/rubric-v1.md`：五维 `face_bare / face_styled / body / style / vibe / distinct`（face 拆素颜与妆造两档），权重 5:3:1:1:1，基准为第一眼，保留降档规则。改口径只改那一张表，然后重跑 `tools/build_gpt_pack.py`。
 
 ## 输出后怎么存
 
